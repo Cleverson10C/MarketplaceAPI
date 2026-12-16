@@ -1,4 +1,12 @@
-# Marketplace API
+# 🛒 Marketplace API
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-A52A2A?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-236A97?style=for-the-badge&logo=pytest&logoColor=white)
+
+## 📋 Sobre o projeto
 
 API REST para marketplace com:
 - autenticação JWT;
@@ -7,7 +15,7 @@ API REST para marketplace com:
 - controle de estoque com histórico de movimentações;
 - criação de pedidos com baixa automática de estoque.
 
-## Sumário
+## 🧭 Sumário
 
 1. Visão geral
 2. Stack e arquitetura
@@ -24,7 +32,7 @@ API REST para marketplace com:
 13. Solução de problemas
 14. Próximos passos recomendados
 
-## Visão geral
+## 🧩 Contexto e aplicação
 
 Este projeto modela um fluxo real de operação de mercado:
 - produto nasce com quantidade inicial em estoque;
@@ -50,7 +58,7 @@ Arquitetura em camadas:
 - `core`: autenticação, token, configurações e dependências.
 - `banco`: engine/sessão/base do SQLAlchemy.
 
-## Estrutura de pastas
+## 🗂️ Estrutura do projeto
 
 ```text
 app/
@@ -85,7 +93,7 @@ tests/
   test_api.py
 ```
 
-## Requisitos
+## 📦 Requisitos
 
 - Python `3.11+`
 - pip
@@ -116,7 +124,7 @@ Variáveis disponíveis:
 - `DATABASE_URL`: URL do banco (default: `postgresql+psycopg2://postgres:postgres@localhost:5432/marketplace_api`).
 - `LOG_LEVEL`: nível de log (`DEBUG`, `INFO`, `WARNING`, `ERROR`).
 
-## Como executar
+## 🚀 Como executar
 
 ```bash
 uvicorn app.main:app --reload
@@ -126,7 +134,7 @@ Acesse:
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - ReDoc: `http://127.0.0.1:8000/redoc`
 
-## Autenticação e autorização
+## 🔐 Autenticação e autorização
 
 ### Fluxo JWT
 
@@ -171,7 +179,7 @@ Authorization: Bearer <access_token>
 - Se estoque for insuficiente: `409`.
 - Em sucesso, o estoque é baixado automaticamente.
 
-## Endpoints
+## 🔌 Endpoints
 
 ### Saúde
 
@@ -257,7 +265,7 @@ curl -X POST "http://127.0.0.1:8000/pedidos/" ^
   -d "{\"itens\":[{\"produto_id\":1,\"quantidade\":2},{\"produto_id\":2,\"quantidade\":1}]}"
 ```
 
-## Testes
+## 🧪 Testes
 
 Executar:
 
@@ -334,10 +342,18 @@ Opções:
 
 - Faça entrada/ajuste de estoque antes de criar pedido.
 
-## Próximos passos recomendados
+## 🔮 Próximos passos recomendados
 
 1. Refinar permissões para operações de estoque (ex.: restrito a admin/operador).
 2. Evoluir testes para cenários de concorrência de estoque.
 
 Projeto desenvolvido por:
-Cleverson/10C 
+Cleverson/10C
+
+## 👨‍💻 Desenvolvedor
+
+**Cleverson dos Passos**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Cleverson10C-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cleverson10C)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-www.cleversondev.com.br-0F766E?style=for-the-badge)](https://www.cleversondev.com.br/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Cleverson%20dos%20Passos-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/cleverson-dos-passos/)
