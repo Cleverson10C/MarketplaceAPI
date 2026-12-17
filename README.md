@@ -74,36 +74,38 @@ Arquitetura em camadas:
 ## 🗂️ Estrutura do projeto
 
 ```text
-app/
-  api/routes/
-    aut_rotas.py
-    rotas_produto.py
-    rotas_pedido.py
-  banco/
-    session.py
-  core/
-    config.py
-    dependencias.py
-    logging_config.py
-    seguranca.py
-    token.py
-  models/
-    usuario.py
-    produto.py
-    pedido.py
-    item_pedido.py
-    movimento_estoque.py
-  repositorios/
-    usuario_repository.py
-    repositorio_produto.py
-    pedido_repository.py
-  schemas/
-    usuario.py
-    produto.py
-    pedido.py
-  main.py
-tests/
-  test_api.py
+MarketplaceAPI/
+├── .env.example                     # Modelo das variáveis de configuração
+├── alembic.ini                      # Configuração das migrações
+├── alembic/                         # Scripts de migração do banco de dados
+├── app/                             # Pacote principal da API
+│   ├── main.py                      # Inicialização do FastAPI e registro das rotas
+│   ├── api/                         # Camada HTTP da aplicação
+│   │   └── routes/                  # Endpoints agrupados por recurso
+│   │       ├── aut_rotas.py         # Cadastro, login e gerenciamento de usuários
+│   │       ├── rotas_produto.py     # Catálogo, estoque e rastreamento de produtos
+│   │       └── rotas_pedido.py      # Criação de pedidos
+│   ├── banco/                       # Conexão e sessão do banco de dados
+│   │   └── session.py               # Configuração do SQLAlchemy
+│   ├── core/                        # Configurações, autenticação e logs
+│   │   ├── config.py                # Leitura das configurações de ambiente
+│   │   ├── dependencies.py          # Dependências de autenticação e autorização
+│   │   ├── logging_config.py        # Configuração dos logs da API
+│   │   ├── seguranca.py             # Proteção e verificação de senhas
+│   │   └── token.py                 # Geração de tokens JWT
+│   ├── models/                      # Entidades SQLAlchemy de usuários, produtos, pedidos e estoque
+│   │   └── rastreamento_produto.py  # Modelo dos eventos de rastreamento de produtos
+│   ├── repositories/                # Operações que leem ou gravam no banco
+│   │   ├── usuario_repository.py    # Persistência dos usuários
+│   │   ├── repositorio_produto.py   # Persistência de produtos e movimentações de estoque
+│   │   └── pedido_repository.py     # Gravação do pedido e baixa do estoque
+│   └── schemas/                     # Validação e formato das requisições e respostas
+├── tests/                           # Configuração e testes da API
+│   └── test_api.py                  # Testes de integração das rotas
+├── docs/                            # Arquivos de apoio à documentação
+│   └── images/                      # Capturas do Swagger exibidas no README
+├── requirements.txt                 # Dependências do projeto
+└── README.md                        # Documentação do projeto
 ```
 
 ## 📦 Requisitos
@@ -134,7 +136,7 @@ Variáveis disponíveis:
 - `SECRET_KEY`: chave JWT.
 - `ALGORITHM`: algoritmo JWT (ex.: `HS256`).
 - `ACCESS_TOKEN_EXPIRE_HOURS`: expiração do token em horas.
-- `DATABASE_URL`: URL do banco (default: `postgresql+psycopg2://postgres:postgres@localhost:5432/marketplace_api`).
+- `DATABASE_URL`: URL de conexão com o banco. Exemplo: `postgresql+psycopg2://USUARIO:SENHA@localhost:5432/marketplace_api`.
 - `LOG_LEVEL`: nível de log (`DEBUG`, `INFO`, `WARNING`, `ERROR`).
 
 ## 🚀 Como executar
