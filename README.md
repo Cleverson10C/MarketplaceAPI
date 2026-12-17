@@ -13,12 +13,20 @@
 
 ## 📋 Sobre o projeto
 
-API REST para marketplace com:
-- autenticação JWT;
-- gestão de usuários;
-- catálogo de produtos;
-- controle de estoque com histórico de movimentações;
-- criação de pedidos com baixa automática de estoque.
+A **Marketplace API** é o back-end para uma operação de venda de produtos. Ela reúne cadastro de usuários, catálogo, controle de estoque e criação de pedidos. Uma loja virtual ou um painel administrativo pode consumir a API para consultar produtos, verificar a disponibilidade e registrar compras com baixa de estoque na mesma operação.
+
+### Como funciona na prática
+
+1. **Monte o catálogo.** Cadastre produtos com nome, preço, quantidade inicial e estoque mínimo. A consulta ao catálogo é pública. O cadastro, a edição e a exclusão de produtos exigem login.
+2. **Controle o estoque.** Registre entradas, saídas e ajustes de saldo. O histórico de cada produto mostra a quantidade antes e depois da movimentação. A API também permite consultar os produtos que atingiram o estoque mínimo ou ficaram abaixo dele.
+3. **Registre um pedido.** Um usuário autenticado envia os produtos e as quantidades. A API verifica se os itens existem e se há saldo suficiente. Ao criar o pedido, calcula o total com os preços cadastrados, registra o preço unitário de cada item e grava a baixa de estoque no mesmo commit do pedido. Se faltar estoque, retorna um erro de conflito (HTTP 409).
+4. **Consulte o histórico do produto.** É possível registrar eventos com status, localização e observação. A criação de um pedido também gera um evento de rastreamento para cada item, vinculando a saída ao número do pedido.
+
+### Como o sistema é construído
+
+A API foi desenvolvida em **Python com FastAPI**. O **Pydantic** valida os dados de entrada, o **SQLAlchemy** persiste os registros no **PostgreSQL** e o **Alembic** gerencia as migrações do banco. O login emite um token **JWT** para as rotas protegidas. A listagem e a exclusão administrativas de usuários exigem o perfil de administrador.
+
+Com o servidor em execução, o **Swagger UI** em `/docs` permite explorar as rotas, conferir os campos esperados e testar as operações.
 
 ## 🧭 Sumário
 
