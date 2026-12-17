@@ -1,5 +1,10 @@
 # 🛒 Marketplace API
 
+<p align="center">
+  <a href="docs/images/marketplace.webp"><img src="docs/images/marketplace.webp" alt="Documentação interativa dos endpoints da Marketplace API" width="47%"></a>
+  <a href="docs/images/marketplace-endpoint.webp"><img src="docs/images/marketplace-endpoint.webp" alt="Documentação do endpoint de catálogo da Marketplace API" width="47%"></a>
+</p>
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=for-the-badge&logo=fastapi&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-A52A2A?style=for-the-badge&logo=sqlalchemy&logoColor=white)
